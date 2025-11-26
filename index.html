@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple To-Do List</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Todo List</h1>
+
+      <div class="input-group">
+        <input type="text" id="taskInput" placeholder="Add a todo..." />
+        <input type="date" id="dateInput" />
+        <button id="addBtn" class="btn-primary">+</button>
+      </div>
+      <br />
+      <h5>Filter :</h5>
+      <div class="controls">
+        <select id="filterSelect">
+          <option value="all">All</option>
+          <option value="completed">Completed</option>
+          <option value="pending">Pending</option>
+        </select>
+        <button id="deleteAllBtn" type="button" class="btn-danger">
+          DELETE ALL
+        </button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Task</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="todoTableBody"></tbody>
+      </table>
+
+      <div id="emptyMessage" class="empty-message">No task found</div>
+    </div>
+
+    <div id="modalAlert" class="modal-overlay">
+      <div class="modal-box">
+        <h3>⚠️ Whoops!</h3>
+        <p>Task dan Tanggal harus diisi semua ya!</p>
+        <button id="btnCloseAlert" class="btn-primary" style="width: 100%">
+          OK
+        </button>
+      </div>
+    </div>
+
+    <div id="modalConfirm" class="modal-overlay">
+      <div class="modal-box">
+        <h3>Konfirmasi Hapus</h3>
+        <p id="confirmText">Apakah kamu yakin mau menghapus?</p>
+        <div class="modal-actions">
+          <button id="btnCancelDelete" class="btn-secondary">Batal</button>
+          <button id="btnConfirmDelete" class="btn-danger">Hapus</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
